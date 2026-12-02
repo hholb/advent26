@@ -5,6 +5,12 @@ nodes = list("roygbv")
 
 
 class Walker:
+    """Walks along nodes using the `Walker.to(node)` method.
+    Keeps track of the total distance traveled across subsequent steps
+
+    Access the total distance travelled so far with `Walker.distance`
+    """
+
     def __init__(self, nodes):
         self.distance = 0
         self.nodes = nodes
@@ -12,7 +18,7 @@ class Walker:
 
     def to(self, node):
         if self.nodes[self.pos] == node:
-            self.distance += 6
+            self.distance += len(self.nodes)
             return
 
         while self.nodes[self.pos] != node:
@@ -21,6 +27,7 @@ class Walker:
 
 
 def travel(path, nodes):
+    """Returns the distance the given path travels over the given nodes"""
     w = Walker(nodes)
     for p in path:
         w.to(p)
@@ -29,24 +36,30 @@ def travel(path, nodes):
 
 
 def test_travel():
-    test1 = list("roygbv")
-    assert travel(test1, nodes) == 11
+    case1 = list("roygbv")
+    test1 = travel(case1, nodes)
+    assert test1 == 11, f"Expected 11 got {test1}"
 
-    test2 = list("vbgyor")
-    assert travel(test2, nodes) == 30
+    case2 = list("vbgyor")
+    test2 = travel(case2, nodes)
+    assert test2 == 30, f"Expected 30 got {test2}"
 
-    test3 = list("vvvvvv")
-    assert travel(test3, nodes) == 35
+    case3 = list("vvvvvv")
+    test3 = travel(case3, nodes)
+    assert travel(test3, nodes) == 35, f"Expected 35 got {test3}"
 
 
 def longest(path, nodes):
+    """Build the longest path for the given set of nodes"""
     from collections import deque
 
+    # arrange nodes from farthest to shortest
     d = deque(nodes)
     start = path[0]
     d.reverse()
     d.rotate(d.count(start))
 
+    # build new path following new node arrangement
     new = []
     for n in d:
         while n in path:
