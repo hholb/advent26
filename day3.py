@@ -65,7 +65,7 @@ def num_squares(tree, map):
     return count
 
 
-def count_sqaures(map):
+def count_squares(map):
     trees = find_trees(map)
 
     count = 0
@@ -76,7 +76,7 @@ def count_sqaures(map):
 
 
 for test_case in [case0, case1, case2, case3]:
-    test = count_sqaures(build_map(test_case))
+    test = count_squares(build_map(test_case))
     assert test == 1, f"Expected 1 got {test}"
 
 case4 = """
@@ -113,7 +113,7 @@ case7 = """
 """
 
 for test_case in [case4, case5, case6, case7]:
-    test = count_sqaures(build_map(test_case))
+    test = count_squares(build_map(test_case))
     assert test == 2, f"Expected 2 got {test}"
 
 
@@ -125,7 +125,7 @@ case8 = """
 #.#.#
 """
 
-test = count_sqaures(build_map(case8))
+test = count_squares(build_map(case8))
 assert test == 5, f"Expected 5 got {test}"
 
 
@@ -137,7 +137,7 @@ case9 = """
 #####
 """
 
-test = count_sqaures(build_map(case9))
+test = count_squares(build_map(case9))
 assert test == 30, f"Expected 30 got {test}"
 
 
@@ -147,5 +147,5 @@ with open("day3_input.txt", "r") as f:
     for l in input:
         raw += l
 
-part_1 = count_sqaures(build_map(raw))
+part_1 = count_squares(build_map(raw))
 print(f"Part1: {part_1}")
