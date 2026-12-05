@@ -1,3 +1,5 @@
+import time
+
 case0 = """
 #...#
 .....
@@ -150,22 +152,17 @@ with open("day3_input.txt", "r") as f:
 part_1 = count_squares(build_map(raw))
 print(f"Part 1: {part_1}")
 
-map = build_map(raw)
-
 
 def is_square(top, right, map):
     dx, dy = (right[1] - top[1], right[0] - top[0])
     bottom = (right[0] + dx, right[1] - dy)
     left = (bottom[0] - dy, bottom[1] - dx)
 
-    out_of_bounds = False
+    # check that the calculated corners are in bounds
     for point in [right, bottom, left]:
         x, y = point
         if (x >= len(map) or y >= len(map[0])) or (x < 0 or y < 0):
-            out_of_bounds = True
-
-    if out_of_bounds:
-        return False
+            return False
 
     return all(
         [
@@ -183,14 +180,13 @@ def count_rotated(map):
 
     for tree in trees:
         top = tree
-        r, c = top[0], top[1] + 1
-        while r < len(map):
-            while c < len(map[r]):
-                if map[r][c] == "#" and is_square(top, (r, c), map):
-                    count += 1
-                c += 1
-            r += 1
-            c = top[1] + 1
+        for tree in trees:
+            if tree == top:
+                continue
+
+            possible_corner = tree[0] >= top[0] and tree[1] > top[1]
+            if possible_corner and is_square(top, tree, map):
+                count += 1
 
     return count
 
@@ -230,8 +226,6 @@ casel = """
 """
 
 for case in [casei, casej, casek, casel]:
-    # if case == casej:
-    #     breakpoint()
     test = count_rotated(build_map(case))
     assert test == 1, f"Expected 1 got {test} for case {case}"
 
@@ -260,6 +254,7 @@ case11 = """
 test = count_rotated(build_map(case11))
 assert test == 6, f"Expected 6 got {test}"
 
+map = build_map(raw)
 part_2 = count_rotated(map)
 
 print(f"Part 2: {part_2}")
