@@ -1,5 +1,5 @@
-def build_map(input):
-    return [list(row.strip()) for row in input.split()]
+def build_map(raw_map):
+    return [list(row.strip()) for row in raw_map.split()]
 
 
 def find_trees(map):
