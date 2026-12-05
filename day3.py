@@ -148,4 +148,118 @@ with open("day3_input.txt", "r") as f:
         raw += l
 
 part_1 = count_squares(build_map(raw))
-print(f"Part1: {part_1}")
+print(f"Part 1: {part_1}")
+
+map = build_map(raw)
+
+
+def is_square(top, right, map):
+    dx, dy = (right[1] - top[1], right[0] - top[0])
+    bottom = (right[0] + dx, right[1] - dy)
+    left = (bottom[0] - dy, bottom[1] - dx)
+
+    out_of_bounds = False
+    for point in [right, bottom, left]:
+        x, y = point
+        if (x >= len(map) or y >= len(map[0])) or (x < 0 or y < 0):
+            out_of_bounds = True
+
+    if out_of_bounds:
+        return False
+
+    return all(
+        [
+            map[right[0]][right[1]] == "#",
+            map[bottom[0]][bottom[1]] == "#",
+            map[left[0]][left[1]] == "#",
+        ]
+    )
+
+
+def count_rotated(map):
+    count = 0
+
+    trees = find_trees(map)
+
+    for tree in trees:
+        top = tree
+        r, c = top[0], top[1] + 1
+        while r < len(map):
+            while c < len(map[r]):
+                if map[r][c] == "#" and is_square(top, (r, c), map):
+                    count += 1
+                c += 1
+            r += 1
+            c = top[1] + 1
+
+    return count
+
+
+casei = """
+#...#
+.....
+.....
+.....
+#...#
+"""
+
+casej = """
+.#...
+....#
+.....
+#....
+...#.
+"""
+
+casek = """
+..#..
+.....
+#...#
+.....
+..#..
+"""
+
+casel = """
+....#..
+.......
+#......
+.......
+......#
+.......
+..#....
+"""
+
+for case in [casei, casej, casek, casel]:
+    # if case == casej:
+    #     breakpoint()
+    test = count_rotated(build_map(case))
+    assert test == 1, f"Expected 1 got {test} for case {case}"
+
+
+case10 = """
+#.###
+.##.#
+##.##
+.#.#.
+.##.#
+"""
+
+test = count_rotated(build_map(case10))
+assert test == 5, f"Expected 5 got {test}"
+
+case11 = """
+..#....
+....#..
+.#....#
+...#...
+#....#.
+..#....
+....#..
+"""
+
+test = count_rotated(build_map(case11))
+assert test == 6, f"Expected 6 got {test}"
+
+part_2 = count_rotated(map)
+
+print(f"Part 2: {part_2}")
